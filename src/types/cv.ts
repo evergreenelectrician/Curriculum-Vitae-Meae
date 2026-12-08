@@ -24,6 +24,8 @@ export interface Profile {
    * When omitted, "Download PDF" opens the browser's print dialog instead.
    */
   resumePdf?: string
+  /** Portrait in /public, shown in the hero. */
+  photo?: string
 }
 
 export interface Stat {
@@ -72,6 +74,9 @@ export interface Project {
   visual?: 'notation' | 'flow' | 'refresh' | 'partners'
   /** Pastel colour wash for the card. */
   tint?: Tint
+  /** Product logo shown at the top of the card; `logoDark` is swapped in on the dark theme. */
+  logo?: string
+  logoDark?: string
 }
 
 export interface SideProject {

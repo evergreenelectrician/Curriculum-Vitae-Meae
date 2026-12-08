@@ -1,7 +1,9 @@
 import { ArrowUpRight, BookOpen } from 'lucide-react'
 import { fadeUp } from '../../lib/motion'
 import type { Project } from '../../types/cv'
+import { asset } from '../../lib/asset'
 import { cn } from '../../lib/cn'
+import { LogoTile } from '../ui/LogoTile'
 import { Pill } from '../ui/Pill'
 import { SocialIcon } from '../ui/SocialIcon'
 import { SpotlightCard } from '../ui/SpotlightCard'
@@ -44,6 +46,19 @@ function ProjectLinks({ project }: { project: Project }) {
   )
 }
 
+function ProjectLogo({ project }: { project: Project }) {
+  if (!project.logo) return null
+  if (project.logoDark) {
+    return (
+      <span className="no-print block h-8 md:h-9">
+        <img src={asset(project.logo)} alt={project.title} className="h-full w-auto dark:hidden" />
+        <img src={asset(project.logoDark)} alt={project.title} className="hidden h-full w-auto dark:block" />
+      </span>
+    )
+  }
+  return <LogoTile src={project.logo} alt={project.title} className="h-11 w-28 px-3 py-2" />
+}
+
 export function ProjectCard({ project }: { project: Project }) {
   const isLarge = project.size === 'large'
   const isFull = project.size === 'full'
@@ -58,7 +73,10 @@ export function ProjectCard({ project }: { project: Project }) {
       )}
     >
       <div className="relative flex items-start justify-between gap-4">
-        <p className="text-[13px] font-medium tracking-[-0.005em] text-muted print:hidden">{project.eyebrow}</p>
+        <div className="flex flex-col gap-5">
+          <ProjectLogo project={project} />
+          <p className="text-[13px] font-medium tracking-[-0.005em] text-muted print:hidden">{project.eyebrow}</p>
+        </div>
         <ProjectLinks project={project} />
       </div>
 

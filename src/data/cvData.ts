@@ -14,6 +14,7 @@ export const cvData: CVData = {
       available: true,
       label: 'Open to new roles',
     },
+    photo: 'images/portrait.webp',
   },
 
   stats: [
@@ -82,13 +83,16 @@ export const cvData: CVData = {
         'A cloud app that lets musicians teleprompt, view, edit and share notations live on stage. Designed, built and shipped end to end — from first backlog item to release.',
       tags: ['Product design', 'Cloud app', 'Founder', 'Beta'],
       metric: { value: '0 → 1', label: 'Concept to shipped beta' },
+      links: { live: 'https://gruve.live' },
       size: 'large',
       visual: 'notation',
       tint: 'rose',
+      logo: 'logos/gruve.png',
+      logoDark: 'logos/gruve-light.png',
     },
     {
       title: 'Visual Menu Manager',
-      eyebrow: 'Prologic First',
+      eyebrow: 'Touché by Prologic First',
       description:
         'A flowchart-style canvas giving multi-location clients one-screen visibility and configuration warnings.',
       tags: ['Frontend', 'UX', 'Enterprise SaaS'],
