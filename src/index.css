@@ -1,0 +1,179 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --fg: #1d1d1f;
+  --muted: #86868b;
+  --line: rgb(0 0 0 / 0.08);
+  --line-strong: rgb(0 0 0 / 0.16);
+  --glass: rgb(255 255 255 / 0.68);
+  --spot: rgb(29 29 31 / 0.4);
+  --spot-soft: rgb(29 29 31 / 0.035);
+  --elevation: 0 1px 2px rgb(0 0 0 / 0.04), 0 24px 48px -16px rgb(0 0 0 / 0.14);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #000000;
+  --surface: #111111;
+  --fg: #f5f5f7;
+  --muted: #86868b;
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.2);
+  --glass: rgb(22 22 23 / 0.6);
+  --spot: rgb(245 245 247 / 0.5);
+  --spot-soft: rgb(245 245 247 / 0.05);
+  --elevation: 0 1px 2px rgb(0 0 0 / 0.6), 0 24px 48px -16px rgb(0 0 0 / 0.8);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-glass: var(--glass);
+  --color-available: #30d158;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'kern', 'liga', 'ss01';
+  }
+
+  ::selection {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+    border-radius: 9999px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Applied for a moment while switching themes so colours cross-fade instead of snapping. */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color 400ms var(--ease-apple),
+    border-color 400ms var(--ease-apple),
+    color 400ms var(--ease-apple),
+    fill 400ms var(--ease-apple) !important;
+}
+
+/* Mouse-tracking spotlight: a 1px ring masked out of a radial gradient that follows --mx / --my. */
+.spotlight-ring {
+  padding: 1px;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 45%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.spotlight-fill {
+  background: radial-gradient(640px circle at var(--mx, 50%) var(--my, 50%), var(--spot-soft), transparent 45%);
+}
+
+.print-only {
+  display: none;
+}
+
+/* ---------- Print: a crisp, traditional one-column resume ---------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+
+  :root,
+  .dark {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --fg: #000000;
+    --muted: #444444;
+    --line: #d4d4d4;
+    --line-strong: #bdbdbd;
+    color-scheme: light;
+  }
+
+  html {
+    font-size: 10.5px;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Framer Motion leaves inline opacity/transform on elements that never scrolled into view. */
+  *,
+  *::before,
+  *::after {
+    opacity: 1 !important;
+    transform: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  section[id] {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 1.6rem;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  .avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
