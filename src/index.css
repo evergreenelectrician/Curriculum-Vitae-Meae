@@ -177,3 +177,60 @@
     page-break-inside: avoid;
   }
 }
+
+/* ---------- Pastel tints & decorative motion ---------- */
+.tint-rose { --tint-a: #ffe4ec; --tint-b: #fff4ea; --tint-ink: #d6577f; }
+.tint-sky { --tint-a: #dcecff; --tint-b: #f1f7ff; --tint-ink: #3f7fd1; }
+.tint-amber { --tint-a: #fff1cc; --tint-b: #fff9ec; --tint-ink: #c99212; }
+.tint-mint { --tint-a: #d9f5e6; --tint-b: #f2fbf6; --tint-ink: #2e9c68; }
+.tint-lilac { --tint-a: #ebe4ff; --tint-b: #f7f4ff; --tint-ink: #7a5bd6; }
+.tint-peach { --tint-a: #ffe3d3; --tint-b: #fff5ee; --tint-ink: #d9733f; }
+
+.dark .tint-rose { --tint-a: rgb(214 87 127 / 0.16); --tint-b: rgb(214 87 127 / 0.03); --tint-ink: #f08fae; }
+.dark .tint-sky { --tint-a: rgb(63 127 209 / 0.18); --tint-b: rgb(63 127 209 / 0.03); --tint-ink: #8bb8f0; }
+.dark .tint-amber { --tint-a: rgb(201 146 18 / 0.16); --tint-b: rgb(201 146 18 / 0.03); --tint-ink: #f0c65e; }
+.dark .tint-mint { --tint-a: rgb(46 156 104 / 0.16); --tint-b: rgb(46 156 104 / 0.03); --tint-ink: #7fd8ab; }
+.dark .tint-lilac { --tint-a: rgb(122 91 214 / 0.18); --tint-b: rgb(122 91 214 / 0.03); --tint-ink: #b7a3f5; }
+.dark .tint-peach { --tint-a: rgb(217 115 63 / 0.16); --tint-b: rgb(217 115 63 / 0.03); --tint-ink: #f3a57c; }
+
+.tint-wash {
+  background-image:
+    radial-gradient(120% 90% at 100% 0%, var(--tint-a), transparent 60%),
+    linear-gradient(180deg, var(--tint-b), transparent 70%);
+}
+
+.aurora-blob {
+  animation: aurora-drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+  100% { transform: translate3d(-3%, 5%, 0) scale(0.97); }
+}
+
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob,
+  .marquee {
+    animation: none;
+  }
+}
+
+@media print {
+  .tint-wash {
+    background-image: none !important;
+  }
+}

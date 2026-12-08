@@ -31,8 +31,20 @@ export interface Stat {
   label: string
 }
 
+/** Soft pastel wash used behind cards and illustrations. */
+export type Tint = 'rose' | 'sky' | 'amber' | 'mint' | 'lilac' | 'peach'
+
+/** A logo file in /public/logos, referenced as "logos/<file>". */
+export interface Brand {
+  name: string
+  logo: string
+  href?: string
+}
+
 export interface Experience {
   company: string
+  /** Company logo, e.g. "logos/prologic.webp". */
+  logo?: string
   companyDescription?: string
   role: string
   period: string
@@ -56,14 +68,17 @@ export interface Project {
   links?: ProjectLinks
   /** Bento footprint: "large" spans 4×2, "medium" 2×1, "full" spans the whole row. */
   size: 'large' | 'medium' | 'full'
-  /** Optional decorative illustration for the card background. */
-  visual?: 'notation'
+  /** Optional illustration shown on the card. "partners" renders the logos in `partners`. */
+  visual?: 'notation' | 'flow' | 'refresh' | 'partners'
+  /** Pastel colour wash for the card. */
+  tint?: Tint
 }
 
 export interface SideProject {
   title: string
   description: string
   note?: string
+  logo?: string
 }
 
 export interface Education {
@@ -71,6 +86,7 @@ export interface Education {
   institution: string
   period: string
   location?: string
+  logo?: string
 }
 
 export interface SkillGroup {
@@ -87,6 +103,8 @@ export interface CVData {
   profile: Profile
   stats: Stat[]
   socials: SocialLink[]
+  /** Clients and partners shown in the logo strip under the hero. */
+  partners: Brand[]
   experience: Experience[]
   projects: Project[]
   sideProjects: SideProject[]
@@ -94,4 +112,6 @@ export interface CVData {
   skills: SkillGroup[]
   languages: Language[]
   interests: string[]
+  /** Maps a skill or tag name to its logo, shown inside the pill. */
+  brandLogos: Record<string, string>
 }

@@ -5,7 +5,10 @@ import { cn } from '../../lib/cn'
 import { Pill } from '../ui/Pill'
 import { SocialIcon } from '../ui/SocialIcon'
 import { SpotlightCard } from '../ui/SpotlightCard'
-import { NotationVisual } from './NotationVisual'
+import { FlowVisual } from './visuals/FlowVisual'
+import { NotationVisual } from './visuals/NotationVisual'
+import { PartnersVisual } from './visuals/PartnersVisual'
+import { RefreshVisual } from './visuals/RefreshVisual'
 
 const sizeClasses: Record<Project['size'], string> = {
   large: 'md:col-span-4 md:row-span-2',
@@ -50,6 +53,7 @@ export function ProjectCard({ project }: { project: Project }) {
       variants={fadeUp}
       className={cn(
         sizeClasses[project.size],
+        project.tint && `tint-${project.tint} tint-wash`,
         'flex flex-col p-7 md:p-9 print:mb-3 print:rounded-none print:border-0 print:p-0',
       )}
     >
@@ -59,8 +63,15 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
 
       {project.visual === 'notation' && <NotationVisual />}
+      {project.visual === 'flow' && <FlowVisual />}
+      {project.visual === 'refresh' && <RefreshVisual />}
 
-      <div className={cn('relative mt-10 flex flex-1 flex-col justify-end print:mt-0', isFull && 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:items-end md:gap-12')}>
+      <div className={cn('relative flex flex-1 flex-col justify-end print:mt-0', project.visual === 'flow' || project.visual === 'refresh' ? 'mt-8' : 'mt-10', isFull && 'md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:items-end md:gap-12')}>
+        {project.visual === 'partners' && (
+          <div className="md:col-span-2">
+            <PartnersVisual />
+          </div>
+        )}
         {project.metric && (
           <div className={cn('mb-8 print:hidden', isFull && 'md:mb-0')}>
             <p

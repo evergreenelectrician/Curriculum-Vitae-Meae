@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { cvData } from '../../data/cvData'
 import { stagger } from '../../lib/motion'
+import { LogoTile } from '../ui/LogoTile'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 import { ProjectCard } from './ProjectCard'
@@ -35,7 +36,9 @@ export function Projects() {
         <ul className="grid border-t border-line sm:grid-cols-2 print:block print:border-0">
           {sideProjects.map((item, index) => (
             <li key={item.title} className="avoid-break border-b border-line sm:odd:pr-10 sm:even:border-l sm:even:pl-10 print:border-0! print:p-0!">
-              <Reveal delay={(index % 2) * 0.08} className="py-7 print:py-1">
+              <Reveal delay={(index % 2) * 0.08} className="flex gap-5 py-7 print:py-1">
+                {item.logo && <LogoTile src={item.logo} alt="" className="mt-0.5 h-11 w-16 px-2 py-2" />}
+                <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <p className="text-[17px] font-medium tracking-[-0.01em] print:text-[1rem] print:font-semibold">{item.title}</p>
                   {item.note && <p className="text-[13px] text-muted print:text-[0.95rem]">{item.note}</p>}
@@ -43,6 +46,7 @@ export function Projects() {
                 <p className="mt-2 text-[15px] leading-relaxed text-muted print:mt-0 print:text-[1rem] print:text-fg">
                   {item.description}
                 </p>
+                </div>
               </Reveal>
             </li>
           ))}

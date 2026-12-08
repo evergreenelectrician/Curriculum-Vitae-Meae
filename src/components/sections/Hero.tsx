@@ -54,11 +54,13 @@ export function Hero() {
       ref={ref}
       className="relative flex min-h-[100svh] items-center overflow-hidden print:block print:min-h-0 print:overflow-visible"
     >
-      <motion.div
-        aria-hidden
-        style={{ y: glowY }}
-        className="no-print pointer-events-none absolute -top-1/3 left-1/2 -z-10 h-[80vh] w-[120vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--spot-soft),transparent)] opacity-100 blur-2xl"
-      />
+      <motion.div aria-hidden style={{ y: glowY }} className="no-print pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="aurora-blob absolute -top-[18%] right-[-12%] h-[62vh] w-[62vh] rounded-full bg-[#ffd3bd] opacity-80 blur-[80px] dark:opacity-[0.14]" />
+        <div className="aurora-blob absolute top-[8%] right-[18%] h-[48vh] w-[48vh] rounded-full bg-[#ddd2ff] opacity-90 blur-[80px] [animation-delay:-6s] dark:opacity-[0.16]" />
+        <div className="aurora-blob absolute top-[34%] right-[-6%] h-[44vh] w-[44vh] rounded-full bg-[#c6e0ff] opacity-90 blur-[80px] [animation-delay:-12s] dark:opacity-[0.14]" />
+        <div className="aurora-blob absolute bottom-[4%] left-[-10%] h-[40vh] w-[40vh] rounded-full bg-[#cdf2dd] opacity-70 blur-[80px] [animation-delay:-3s] dark:opacity-[0.1]" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-bg" />
+      </motion.div>
 
       <motion.div
         style={{ y, opacity }}

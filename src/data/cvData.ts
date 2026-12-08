@@ -30,9 +30,20 @@ export const cvData: CVData = {
     { label: 'Instagram', href: 'https://www.instagram.com/p/DCdnh6iyd43/', icon: 'instagram' },
   ],
 
+  partners: [
+    { name: 'Emaar', logo: 'logos/emaar.svg' },
+    { name: 'Aldar', logo: 'logos/aldar.png' },
+    { name: 'DCT Abu Dhabi', logo: 'logos/dct.png' },
+    { name: 'Mauritius Revenue Authority', logo: 'logos/mra.png' },
+    { name: 'Qlub', logo: 'logos/qlub.svg' },
+    { name: 'UrbanPiper', logo: 'logos/urbanpiper.png' },
+    { name: 'Deliveract', logo: 'logos/deliveract.webp' },
+  ],
+
   experience: [
     {
       company: 'Prologic First Software LLC',
+      logo: 'logos/prologic.webp',
       companyDescription: 'Enterprise B2B SaaS & POS for hotel and F&B chains',
       role: 'Product Consultant',
       period: '2022 — Present',
@@ -51,6 +62,7 @@ export const cvData: CVData = {
     },
     {
       company: 'IEEE Student Branch, Rajagiri SET',
+      logo: 'logos/ieee.svg',
       companyDescription: 'One of the world’s largest IEEE student branches',
       role: 'Chair',
       period: '2021',
@@ -72,6 +84,7 @@ export const cvData: CVData = {
       metric: { value: '0 → 1', label: 'Concept to shipped beta' },
       size: 'large',
       visual: 'notation',
+      tint: 'rose',
     },
     {
       title: 'Visual Menu Manager',
@@ -81,6 +94,8 @@ export const cvData: CVData = {
       tags: ['Frontend', 'UX', 'Enterprise SaaS'],
       metric: { value: '50+ → 1', label: 'Config pages to one screen' },
       size: 'medium',
+      visual: 'flow',
+      tint: 'sky',
     },
     {
       title: 'Incremental Refresh',
@@ -90,6 +105,8 @@ export const cvData: CVData = {
       tags: ['Power BI', 'SQL', 'Performance'],
       metric: { value: '60m → 5m', label: 'Report refresh time' },
       size: 'medium',
+      visual: 'refresh',
+      tint: 'amber',
     },
     {
       title: 'Enterprise & Government Integrations',
@@ -99,6 +116,8 @@ export const cvData: CVData = {
       tags: ['Emaar', 'Aldar', 'DCT Abu Dhabi', 'Mauritius Revenue Authority', 'Italian fiscalization', 'QLUB', 'Deliveract', 'UrbanPiper'],
       metric: { value: '5–10', label: 'Integrations shipped in parallel' },
       size: 'full',
+      visual: 'partners',
+      tint: 'mint',
     },
   ],
 
@@ -106,6 +125,7 @@ export const cvData: CVData = {
     {
       title: 'AI-based ADAS',
       description: 'Led a 10-member team building Level 1 & 2 computer-vision driver assistance for Ashok Leyland trucks.',
+      logo: 'logos/ashokleyland.svg',
     },
     {
       title: 'ML Flood Prediction',
@@ -116,6 +136,7 @@ export const cvData: CVData = {
       title: 'Quiz Buzzer System',
       description: '.NET and Arduino buzzer with team screen-casting, built within 24 hours of the brief.',
       note: '24-hour build',
+      logo: 'logos/arduino.svg',
     },
     {
       title: 'Riff — Robotic Piano Player',
@@ -129,12 +150,14 @@ export const cvData: CVData = {
       degree: 'MBA, Entrepreneurship & Leadership Management',
       institution: 'Amity University Online',
       period: '2024 — 2026',
+      logo: 'logos/amity.svg',
     },
     {
       degree: 'B.Tech, Computer Science & Engineering',
       institution: 'Rajagiri School of Engineering & Technology (APJ Abdul Kalam Technological University)',
       period: '2018 — 2022',
       location: 'Kochi, India',
+      logo: 'logos/rajagiri.png',
     },
     {
       degree: 'High School Diploma (CBSE, Grade 12)',
@@ -179,4 +202,24 @@ export const cvData: CVData = {
   ],
 
   interests: ['AI agents & developer tools', 'Computer vision & LLMs', 'Digital products & CX', 'FinTech', 'Entrepreneurship'],
+
+  brandLogos: {
+    Snowflake: 'logos/snowflake.svg',
+    Python: 'logos/python.svg',
+    '.NET': 'logos/dotnet.svg',
+    Flutter: 'logos/flutter.svg',
+    'Git / GitHub': 'logos/git.svg',
+    AWS: 'logos/aws.svg',
+    Azure: 'logos/azure.svg',
+    GCP: 'logos/googlecloud.svg',
+    Firebase: 'logos/firebase.svg',
+    'Power BI': 'logos/powerbi.svg',
+    Tableau: 'logos/tableau-mark.png',
+    Claude: 'logos/claude.svg',
+    Replit: 'logos/replit.svg',
+    'Azure ML': 'logos/azure.svg',
+    Jira: 'logos/jira.svg',
+    Figma: 'logos/figma.svg',
+    Sketch: 'logos/sketch.svg',
+  },
 }

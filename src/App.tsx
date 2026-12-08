@@ -4,6 +4,7 @@ import { Navbar } from './components/layout/Navbar'
 import { Contact } from './components/sections/Contact'
 import { Experience } from './components/sections/Experience'
 import { Hero } from './components/sections/Hero'
+import { Partners } from './components/sections/Partners'
 import { Projects } from './components/sections/Projects'
 import { Skills } from './components/sections/Skills'
 import { cvData } from './data/cvData'
@@ -29,6 +30,7 @@ export default function App() {
       <Navbar initials={initialsOf(profile.name)} />
       <main>
         <Hero />
+        <Partners />
         <Experience />
         <Projects />
         <Skills />

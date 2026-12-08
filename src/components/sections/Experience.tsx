@@ -2,6 +2,7 @@ import { motion, useScroll, useSpring } from 'framer-motion'
 import { Award, GraduationCap } from 'lucide-react'
 import { useRef } from 'react'
 import { cvData } from '../../data/cvData'
+import { LogoTile } from '../ui/LogoTile'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 
@@ -34,8 +35,10 @@ export function Experience() {
               className="no-print absolute top-[0.55rem] left-0 size-[11px] -translate-x-1/2 rounded-full border border-fg bg-bg"
             />
             <Reveal>
-              <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-8">
-                <div>
+              <div className="flex flex-col gap-1 md:flex-row md:items-start md:justify-between md:gap-8">
+                <div className="flex flex-col items-start gap-4 sm:flex-row sm:gap-5">
+                  {item.logo && <LogoTile src={item.logo} alt={`${item.company} logo`} className="mt-0.5 h-14 w-24 px-3 py-2.5 md:h-16 md:w-28" />}
+                  <div>
                   <h3 className="text-2xl font-semibold tracking-[-0.02em] md:text-[1.75rem] print:text-[1.2rem]">
                     {item.role}
                   </h3>
@@ -43,8 +46,9 @@ export function Experience() {
                     {item.company}
                     {item.companyDescription && <span className="text-muted"> — {item.companyDescription}</span>}
                   </p>
+                  </div>
                 </div>
-                <p className="shrink-0 text-sm text-muted tabular-nums print:text-[0.95rem]">
+                <p className="shrink-0 text-sm text-muted tabular-nums md:pt-2 print:pt-0 print:text-[0.95rem]">
                   {item.period}
                   {item.location && <span> · {item.location}</span>}
                 </p>
@@ -84,6 +88,7 @@ export function Experience() {
             <Reveal key={item.degree} delay={index * 0.08} className="avoid-break h-full">
               <div className="flex h-full flex-col rounded-3xl border border-line bg-surface p-6 print:mb-2 print:flex-row print:justify-between print:gap-6 print:rounded-none print:border-0 print:p-0">
                 <div>
+                  {item.logo && <LogoTile src={item.logo} alt={`${item.institution} logo`} className="mb-5 h-14 w-28 px-3 py-2.5" />}
                   <p className="text-[15px] font-medium leading-snug tracking-[-0.01em] print:text-[1rem] print:font-semibold">
                     {item.degree}
                   </p>
