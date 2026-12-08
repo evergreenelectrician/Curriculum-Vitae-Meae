@@ -77,8 +77,8 @@ export function Hero() {
       >
         <motion.div variants={fadeIn} className="no-print mb-10">
           <AvailabilityBadge
-            available={profile.availability.available}
-            label={profile.availability.label}
+            available={profile.availability?.available ?? false}
+            label={profile.availability?.label}
             detail={
               <>
                 <span className="hidden sm:inline">{profile.currentPosition} · </span>

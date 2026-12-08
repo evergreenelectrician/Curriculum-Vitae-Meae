@@ -6,10 +6,11 @@ Personal CV and portfolio for **Agasto Boney**, built with Vite, React, TypeScri
 
 All content lives in **[`src/data/cvData.ts`](src/data/cvData.ts)**: profile, stats, experience, projects, education, skills, languages and social links. The types in [`src/types/cv.ts`](src/types/cv.ts) describe every field, so your editor will flag typos or missing values.
 
-- **Profile.** `headline` is the one-liner under your name. `availability.available` turns the pulsing green dot on or off.
+- **Profile.** `headline` is the one-liner under your name. Add `availability: { available: true, label: 'Open to new roles' }` to show a pulsing green badge; leave it out to hide it.
 - **Download PDF.** By default the button opens the print dialog, and the page prints as a clean one-column resume. To serve a fixed PDF instead, put the file in `public/` (e.g. `public/Agasto_Boney_CV.pdf`) and set `profile.resumePdf: 'Agasto_Boney_CV.pdf'`.
 - **Projects.** `size` sets the bento layout: `large` (4×2), `medium` (2×1) or `full` (full row). The layout looks best with one `large`, two `medium` and one `full`. Add `links: { live, github, caseStudy }` to show link buttons on a card.
 - **Logos and colours.** Logo files live in `public/logos/`. Set `logo: 'logos/<file>'` on an experience, education or side-project entry. `partners` fills the logo strip under the hero and the integrations card. `brandLogos` maps a skill or tag name to a logo shown inside its pill. On a project, `tint` (`rose`, `sky`, `amber`, `mint`, `lilac`, `peach`) sets the pastel wash, and `visual` (`notation`, `flow`, `refresh`, `partners`) picks the illustration. `logo` puts a product logo at the top of a project card; add `logoDark` for a version shown on the dark theme.
+- **Screenshots.** An "Also built" entry can take `image` (a file in `public/images/`) and `imageCaption`.
 - **Portrait.** `profile.photo` points at the hero portrait in `public/images/`. Remove the field to hide it.
 - **Social links.** `icon` can be `github`, `linkedin`, `instagram`, `youtube`, `mail` or `globe`.
 

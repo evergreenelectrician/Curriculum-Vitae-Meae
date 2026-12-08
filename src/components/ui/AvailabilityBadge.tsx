@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 interface AvailabilityBadgeProps {
   available: boolean
-  label: string
+  label?: string
   detail: ReactNode
 }
 
@@ -20,9 +20,13 @@ export function AvailabilityBadge({ available, label, detail }: AvailabilityBadg
           <span className="relative size-2 rounded-full bg-available" />
         </span>
       )}
-      <span className="font-medium text-fg">{label}</span>
-      <span aria-hidden className="h-3 w-px shrink-0 bg-line-strong" />
-      <span className="truncate text-muted">{detail}</span>
+      {label && (
+        <>
+          <span className="font-medium text-fg">{label}</span>
+          <span aria-hidden className="h-3 w-px shrink-0 bg-line-strong" />
+        </>
+      )}
+      <span className={label ? 'truncate text-muted' : 'truncate text-fg/80'}>{detail}</span>
     </div>
   )
 }

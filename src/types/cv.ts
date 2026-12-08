@@ -1,4 +1,4 @@
-export type SocialIcon = 'github' | 'linkedin' | 'instagram' | 'youtube' | 'mail' | 'globe'
+export type SocialIcon = 'github' | 'linkedin' | 'instagram' | 'youtube' | 'mail' | 'globe' | 'whatsapp'
 
 export interface SocialLink {
   label: string
@@ -15,7 +15,7 @@ export interface Profile {
   location: string
   email: string
   currentPosition: string
-  availability: {
+  availability?: {
     available: boolean
     label: string
   }
@@ -84,6 +84,9 @@ export interface SideProject {
   description: string
   note?: string
   logo?: string
+  /** Screenshot or reference image shown under the description. */
+  image?: string
+  imageCaption?: string
 }
 
 export interface Education {

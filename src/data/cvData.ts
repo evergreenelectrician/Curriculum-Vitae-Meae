@@ -10,10 +10,6 @@ export const cvData: CVData = {
     location: 'Dubai, UAE',
     email: 'agastoboney2000@gmail.com',
     currentPosition: 'Product Consultant at Prologic First',
-    availability: {
-      available: true,
-      label: 'Open to new roles',
-    },
     photo: 'images/portrait.webp',
   },
 
@@ -29,6 +25,7 @@ export const cvData: CVData = {
     { label: 'GitHub', href: 'https://github.com/evergreenelectrician', icon: 'github' },
     { label: 'YouTube', href: 'https://www.youtube.com/c/AgastoBoney', icon: 'youtube' },
     { label: 'Instagram', href: 'https://www.instagram.com/p/DCdnh6iyd43/', icon: 'instagram' },
+    { label: 'WhatsApp', href: 'https://wa.me/971503439069', icon: 'whatsapp' },
   ],
 
   partners: [
@@ -38,7 +35,8 @@ export const cvData: CVData = {
     { name: 'Mauritius Revenue Authority', logo: 'logos/mra.png' },
     { name: 'Qlub', logo: 'logos/qlub.svg' },
     { name: 'UrbanPiper', logo: 'logos/urbanpiper.png' },
-    { name: 'Deliveract', logo: 'logos/deliveract.webp' },
+    { name: 'Deliverect', logo: 'logos/deliverect.svg' },
+    { name: 'Abu Dhabi Airport', logo: 'logos/abudhabiairport.svg' },
   ],
 
   experience: [
@@ -117,7 +115,7 @@ export const cvData: CVData = {
       eyebrow: 'Prologic First',
       description:
         'Production integrations for sales reporting, tenant reporting and government e-invoicing across the UAE, Mauritius and Italy — built over REST APIs alongside partner teams.',
-      tags: ['Emaar', 'Aldar', 'DCT Abu Dhabi', 'Mauritius Revenue Authority', 'Italian fiscalization', 'QLUB', 'Deliveract', 'UrbanPiper'],
+      tags: ['Emaar', 'Aldar', 'DCT Abu Dhabi', 'Mauritius Revenue Authority', 'Italian fiscalization', 'QLUB', 'Deliverect', 'UrbanPiper'],
       metric: { value: '5–10', label: 'Integrations shipped in parallel' },
       size: 'full',
       visual: 'partners',
@@ -135,6 +133,9 @@ export const cvData: CVData = {
       title: 'ML Flood Prediction',
       description: 'Predictive model for flood water origin and flow direction.',
       note: '2nd Runner-Up, state-level hackathon',
+      logo: 'logos/asap.png',
+      image: 'images/asap-kerala.webp',
+      imageCaption: 'ASAP Kerala, Government of Kerala',
     },
     {
       title: 'Quiz Buzzer System',
@@ -168,6 +169,7 @@ export const cvData: CVData = {
       institution: 'Darul Huda Islamic School',
       period: '2018',
       location: 'Al Ain, UAE',
+      logo: 'logos/cbse.svg',
     },
   ],
 

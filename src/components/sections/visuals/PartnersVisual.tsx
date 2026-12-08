@@ -9,7 +9,7 @@ export function PartnersVisual() {
 
   return (
     <div aria-hidden className="no-print pointer-events-none relative mb-10 md:mb-4">
-      <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+      <div className="grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-8">
         {partners.map((brand, i) => (
           <motion.div
             key={brand.name}
