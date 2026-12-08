@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion'
-import { asset } from '../../lib/asset'
 import { cvData } from '../../data/cvData'
 import { stagger } from '../../lib/motion'
 import { LogoTile } from '../ui/LogoTile'
@@ -47,18 +46,6 @@ export function Projects() {
                 <p className="mt-2 text-[15px] leading-relaxed text-muted print:mt-0 print:text-[1rem] print:text-fg">
                   {item.description}
                 </p>
-                {item.image && (
-                  <figure className="no-print mt-5">
-                    <img
-                      src={asset(item.image)}
-                      alt={item.imageCaption ?? item.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[4/3] w-full max-w-sm rounded-2xl border border-line object-cover object-top shadow-[0_12px_32px_-18px_rgb(0_0_0/0.25)]"
-                    />
-                    {item.imageCaption && <figcaption className="mt-2 text-[12px] text-muted">{item.imageCaption}</figcaption>}
-                  </figure>
-                )}
                 </div>
               </Reveal>
             </li>

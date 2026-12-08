@@ -1,16 +1,19 @@
 import { cvData } from '../../data/cvData'
+import type { SkillIconName } from '../../types/cv'
 import { Pill } from '../ui/Pill'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
+import { skillIcons } from '../ui/SkillIcon'
 
 interface SpecRowProps {
   label: string
   items: string[]
   delay?: number
   logos?: Record<string, string>
+  icons?: Record<string, SkillIconName>
 }
 
-function SpecRow({ label, items, delay = 0, logos }: SpecRowProps) {
+function SpecRow({ label, items, delay = 0, logos, icons }: SpecRowProps) {
   return (
     <Reveal
       delay={delay}
@@ -22,7 +25,9 @@ function SpecRow({ label, items, delay = 0, logos }: SpecRowProps) {
       <ul className="no-print flex flex-wrap gap-2">
         {items.map((item) => (
           <li key={item}>
-            <Pill logo={logos?.[item]}>{item}</Pill>
+            <Pill logo={logos?.[item]} icon={icons?.[item] && skillIcons[icons[item]]}>
+              {item}
+            </Pill>
           </li>
         ))}
       </ul>
@@ -32,7 +37,7 @@ function SpecRow({ label, items, delay = 0, logos }: SpecRowProps) {
 }
 
 export function Skills() {
-  const { skills, languages, interests, brandLogos } = cvData
+  const { skills, languages, interests, brandLogos, skillIcons: icons } = cvData
 
   return (
     <section id="skills" className="mx-auto max-w-6xl px-6 py-28 md:px-10 md:py-40 print:px-0">
@@ -44,10 +49,10 @@ export function Skills() {
 
       <div className="border-t border-line print:border-0">
         {skills.map((group, index) => (
-          <SpecRow key={group.category} label={group.category} items={group.items} delay={index * 0.04} logos={brandLogos} />
+          <SpecRow key={group.category} label={group.category} items={group.items} delay={index * 0.04} logos={brandLogos} icons={icons} />
         ))}
         <SpecRow label="Languages" items={languages.map((l) => `${l.name} · ${l.level}`)} />
-        <SpecRow label="Interests" items={interests} />
+        <SpecRow label="Interests" items={interests} icons={icons} />
       </div>
     </section>
   )

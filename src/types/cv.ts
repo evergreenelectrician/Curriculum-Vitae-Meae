@@ -1,3 +1,21 @@
+export type SkillIconName =
+  | 'api'
+  | 'rocket'
+  | 'puzzle'
+  | 'presentation'
+  | 'search'
+  | 'lifebuoy'
+  | 'users'
+  | 'compass'
+  | 'repeat'
+  | 'workflow'
+  | 'checklist'
+  | 'bot'
+  | 'vision'
+  | 'smartphone'
+  | 'wallet'
+  | 'lightbulb'
+
 export type SocialIcon = 'github' | 'linkedin' | 'instagram' | 'youtube' | 'mail' | 'globe' | 'whatsapp'
 
 export interface SocialLink {
@@ -84,9 +102,6 @@ export interface SideProject {
   description: string
   note?: string
   logo?: string
-  /** Screenshot or reference image shown under the description. */
-  image?: string
-  imageCaption?: string
 }
 
 export interface Education {
@@ -122,4 +137,6 @@ export interface CVData {
   interests: string[]
   /** Maps a skill or tag name to its logo, shown inside the pill. */
   brandLogos: Record<string, string>
+  /** Generic line icons for skills and interests that have no brand logo. */
+  skillIcons: Record<string, SkillIconName>
 }

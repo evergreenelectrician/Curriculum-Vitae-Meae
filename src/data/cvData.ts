@@ -134,8 +134,6 @@ export const cvData: CVData = {
       description: 'Predictive model for flood water origin and flow direction.',
       note: '2nd Runner-Up, state-level hackathon',
       logo: 'logos/asap.png',
-      image: 'images/asap-kerala.webp',
-      imageCaption: 'ASAP Kerala, Government of Kerala',
     },
     {
       title: 'Quiz Buzzer System',
@@ -147,6 +145,7 @@ export const cvData: CVData = {
       title: 'Riff — Robotic Piano Player',
       description: 'A piano-playing robot built from LEGO NXT parts.',
       note: '2nd Place, BITS RAK National Tech-Fest 2017',
+      logo: 'logos/lego.svg',
     },
   ],
 
@@ -210,6 +209,8 @@ export const cvData: CVData = {
   interests: ['AI agents & developer tools', 'Computer vision & LLMs', 'Digital products & CX', 'FinTech', 'Entrepreneurship'],
 
   brandLogos: {
+    'SQL (MSSQL, stored procedures)': 'logos/sqlserver.svg',
+    JSON: 'logos/json.svg',
     Snowflake: 'logos/snowflake.svg',
     Python: 'logos/python.svg',
     '.NET': 'logos/dotnet.svg',
@@ -223,9 +224,31 @@ export const cvData: CVData = {
     Tableau: 'logos/tableau-mark.png',
     Claude: 'logos/claude.svg',
     Replit: 'logos/replit.svg',
+    OpenClaw: 'logos/openclaw.webp',
+    Lovable: 'logos/lovable.webp',
     'Azure ML': 'logos/azure.svg',
     Jira: 'logos/jira.svg',
     Figma: 'logos/figma.svg',
     Sketch: 'logos/sketch.svg',
+    'Adobe XD': 'logos/adobexd.svg',
+  },
+
+  skillIcons: {
+    'REST APIs': 'api',
+    'Production deployments': 'rocket',
+    'Third-party integrations': 'puzzle',
+    'Technical demos & pilots': 'presentation',
+    'Root-cause analysis': 'search',
+    'Incident resolution': 'lifebuoy',
+    'User adoption': 'users',
+    'Requirements discovery': 'compass',
+    'Agile / Scrum': 'repeat',
+    SDLC: 'workflow',
+    'User stories & acceptance criteria': 'checklist',
+    'AI agents & developer tools': 'bot',
+    'Computer vision & LLMs': 'vision',
+    'Digital products & CX': 'smartphone',
+    FinTech: 'wallet',
+    Entrepreneurship: 'lightbulb',
   },
 }
