@@ -1,15 +1,16 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight, Guitar, KeyboardMusic, Piano, type LucideIcon } from 'lucide-react'
 import { cvData } from '../../data/cvData'
 import { asset } from '../../lib/asset'
 import { cn } from '../../lib/cn'
-import { fadeUp, stagger } from '../../lib/motion'
+import { EASE_APPLE, fadeUp, stagger } from '../../lib/motion'
 import type { InstrumentIcon } from '../../types/cv'
 import { LogoTile } from '../ui/LogoTile'
 import { Pill } from '../ui/Pill'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 import { SpotlightCard } from '../ui/SpotlightCard'
+import { useRef } from 'react'
 import { KeysVisual } from './visuals/KeysVisual'
 
 const instrumentIcons: Record<InstrumentIcon, LucideIcon> = {
@@ -20,9 +21,33 @@ const instrumentIcons: Record<InstrumentIcon, LucideIcon> = {
 
 export function AfterHours() {
   const { afterHours } = cvData
-  const { instruments, genres, bands, gear, photos, stageProject } = afterHours
+  const { instruments, genres, bands, gear, photos, stageProject, backdrop } = afterHours
+  const sectionRef = useRef<HTMLDivElement>(null)
+  const reduceMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] })
+  const backdropY = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [-60, 140])
 
   return (
+    <div ref={sectionRef} className="relative isolate overflow-hidden">
+      {backdrop && (
+        <div
+          aria-hidden
+          className="stage-backdrop no-print pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(95vh,900px)] md:left-[30%] opacity-[0.16] dark:opacity-55"
+        >
+          <motion.img
+            src={asset(backdrop.src)}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            style={{ y: backdropY }}
+            initial={{ opacity: 0, scale: 1.08 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: '-20%' }}
+            transition={{ duration: 2.4, ease: EASE_APPLE }}
+            className="h-full w-full object-cover object-[78%_30%] md:object-[70%_30%]"
+          />
+        </div>
+      )}
     <section id="after-hours" className="mx-auto max-w-6xl px-6 py-28 md:px-10 md:py-40 print:px-0">
       <SectionHeading eyebrow="After Hours" title={afterHours.title} description={afterHours.description} />
 
@@ -143,5 +168,6 @@ export function AfterHours() {
         )}
       </div>
     </section>
+    </div>
   )
 }

@@ -166,6 +166,8 @@ export interface AfterHours {
   gear: GearGroup[]
   /** A product of yours that came out of the music work, linked under the cards. */
   stageProject?: StageProject
+  /** A stage photo faded in behind the section heading. */
+  backdrop?: Photo
   /** The photo gallery appears once this has at least one entry. */
   photos: Photo[]
 }

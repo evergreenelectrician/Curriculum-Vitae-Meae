@@ -257,6 +257,7 @@ export const cvData: CVData = {
         ],
       },
     ],
+    backdrop: { src: 'images/music/backdrop.webp', alt: 'Agasto playing bass on stage' },
     stageProject: {
       name: 'Gruve',
       description: 'The stage teleprompter I built: lyrics, chords and a shared click on every musician’s phone.',
