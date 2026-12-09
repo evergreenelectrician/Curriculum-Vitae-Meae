@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion'
-import { Guitar, KeyboardMusic, Piano, type LucideIcon } from 'lucide-react'
+import { ArrowUpRight, Guitar, KeyboardMusic, Piano, type LucideIcon } from 'lucide-react'
 import { cvData } from '../../data/cvData'
 import { asset } from '../../lib/asset'
+import { cn } from '../../lib/cn'
 import { fadeUp, stagger } from '../../lib/motion'
 import type { InstrumentIcon } from '../../types/cv'
 import { LogoTile } from '../ui/LogoTile'
@@ -19,7 +20,7 @@ const instrumentIcons: Record<InstrumentIcon, LucideIcon> = {
 
 export function AfterHours() {
   const { afterHours } = cvData
-  const { instruments, genres, bands, gear, photos } = afterHours
+  const { instruments, genres, bands, gear, photos, stageProject } = afterHours
 
   return (
     <section id="after-hours" className="mx-auto max-w-6xl px-6 py-28 md:px-10 md:py-40 print:px-0">
@@ -89,6 +90,27 @@ export function AfterHours() {
             ))}
           </div>
         </SpotlightCard>
+
+        {stageProject && (
+          <SpotlightCard variants={fadeUp} className="tint-lilac tint-wash md:col-span-6">
+            <a
+              href={stageProject.href}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="relative flex flex-col gap-4 p-7 sm:flex-row sm:items-center sm:gap-8 md:px-9 md:py-7"
+            >
+              <span className="block h-8 shrink-0">
+                <img src={asset(stageProject.logo)} alt={stageProject.name} className={cn('h-full w-auto', stageProject.logoDark && 'dark:hidden')} />
+                {stageProject.logoDark && <img src={asset(stageProject.logoDark)} alt="" className="hidden h-full w-auto dark:block" />}
+              </span>
+              <p className="flex-1 text-[15px] leading-relaxed text-muted text-pretty">{stageProject.description}</p>
+              <span className="inline-flex shrink-0 items-center gap-1.5 text-[15px] font-medium text-fg">
+                {stageProject.href.replace(/^https?:\/\//, '')}
+                <ArrowUpRight className="size-4 transition-transform duration-300 ease-apple group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.5} />
+              </span>
+            </a>
+          </SpotlightCard>
+        )}
       </motion.div>
 
       {photos.length > 0 && (
@@ -114,6 +136,11 @@ export function AfterHours() {
             {group.category}: {group.items.map((item) => item.name).join(', ')}
           </p>
         ))}
+        {stageProject && (
+          <p>
+            Built for the stage: {stageProject.name} ({stageProject.href.replace(/^https?:\/\//, '')}). {stageProject.description}
+          </p>
+        )}
       </div>
     </section>
   )

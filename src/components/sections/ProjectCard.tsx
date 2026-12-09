@@ -8,9 +8,9 @@ import { Pill } from '../ui/Pill'
 import { SocialIcon } from '../ui/SocialIcon'
 import { SpotlightCard } from '../ui/SpotlightCard'
 import { FlowVisual } from './visuals/FlowVisual'
-import { NotationVisual } from './visuals/NotationVisual'
 import { PartnersVisual } from './visuals/PartnersVisual'
 import { RefreshVisual } from './visuals/RefreshVisual'
+import { TeleprompterVisual } from './visuals/TeleprompterVisual'
 
 const sizeClasses: Record<Project['size'], string> = {
   large: 'md:col-span-4 md:row-span-2',
@@ -80,7 +80,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <ProjectLinks project={project} />
       </div>
 
-      {project.visual === 'notation' && <NotationVisual />}
+      {project.visual === 'teleprompter' && <TeleprompterVisual />}
       {project.visual === 'flow' && <FlowVisual />}
       {project.visual === 'refresh' && <RefreshVisual />}
 

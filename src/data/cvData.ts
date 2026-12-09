@@ -76,15 +76,15 @@ export const cvData: CVData = {
   projects: [
     {
       title: 'Gruve',
-      eyebrow: 'Founder · B2C SaaS · In beta',
+      eyebrow: 'Founder · Stage teleprompter · In beta',
       description:
-        'A cloud app that lets musicians teleprompt, view, edit and share notations live on stage. Designed, built and shipped end to end — from first backlog item to release.',
-      tags: ['Product design', 'Cloud app', 'Founder', 'Beta'],
+        'A stage teleprompter for live musicians. Lyrics and chords scroll on every band member’s phone, beat-synced over local Wi-Fi with no internet needed on stage. Designed, built and shipped end to end.',
+      tags: ['Live teleprompter', 'Beat sync', 'Peer-to-peer Wi-Fi', 'Nashville numbers', 'Founder'],
       metric: { value: '0 → 1', label: 'Concept to shipped beta' },
       links: { live: 'https://gruve.live' },
       size: 'large',
-      visual: 'notation',
-      tint: 'rose',
+      visual: 'teleprompter',
+      tint: 'lilac',
       logo: 'logos/gruve.png',
       logoDark: 'logos/gruve-light.png',
     },
@@ -257,6 +257,13 @@ export const cvData: CVData = {
         ],
       },
     ],
+    stageProject: {
+      name: 'Gruve',
+      description: 'The stage teleprompter I built: lyrics, chords and a shared click on every musician’s phone.',
+      href: 'https://gruve.live',
+      logo: 'logos/gruve.png',
+      logoDark: 'logos/gruve-light.png',
+    },
     photos: [],
   },
 

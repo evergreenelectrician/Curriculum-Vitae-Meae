@@ -89,7 +89,7 @@ export interface Project {
   /** Bento footprint: "large" spans 4×2, "medium" 2×1, "full" spans the whole row. */
   size: 'large' | 'medium' | 'full'
   /** Optional illustration shown on the card. "partners" renders the logos in `partners`. */
-  visual?: 'notation' | 'flow' | 'refresh' | 'partners'
+  visual?: 'teleprompter' | 'flow' | 'refresh' | 'partners'
   /** Pastel colour wash for the card. */
   tint?: Tint
   /** Product logo shown at the top of the card; `logoDark` is swapped in on the dark theme. */
@@ -146,6 +146,14 @@ export interface Photo {
   caption?: string
 }
 
+export interface StageProject {
+  name: string
+  description: string
+  href: string
+  logo: string
+  logoDark?: string
+}
+
 /** The music section: evenings-and-weekends work, kept apart from the main CV. */
 export interface AfterHours {
   title: string
@@ -156,6 +164,8 @@ export interface AfterHours {
   genres: string[]
   bands: Band[]
   gear: GearGroup[]
+  /** A product of yours that came out of the music work, linked under the cards. */
+  stageProject?: StageProject
   /** The photo gallery appears once this has at least one entry. */
   photos: Photo[]
 }
