@@ -122,6 +122,44 @@ export interface Language {
   level: string
 }
 
+export type InstrumentIcon = 'keys' | 'piano' | 'guitar'
+
+export interface Instrument {
+  name: string
+  icon: InstrumentIcon
+}
+
+export interface Band {
+  name: string
+  note: string
+}
+
+export interface GearGroup {
+  category: string
+  items: Brand[]
+}
+
+export interface Photo {
+  /** A file in /public, e.g. "images/music/gig.webp". */
+  src: string
+  alt: string
+  caption?: string
+}
+
+/** The music section: evenings-and-weekends work, kept apart from the main CV. */
+export interface AfterHours {
+  title: string
+  description: string
+  role: string
+  summary: string
+  instruments: Instrument[]
+  genres: string[]
+  bands: Band[]
+  gear: GearGroup[]
+  /** The photo gallery appears once this has at least one entry. */
+  photos: Photo[]
+}
+
 export interface CVData {
   profile: Profile
   stats: Stat[]
@@ -135,6 +173,7 @@ export interface CVData {
   skills: SkillGroup[]
   languages: Language[]
   interests: string[]
+  afterHours: AfterHours
   /** Maps a skill or tag name to its logo, shown inside the pill. */
   brandLogos: Record<string, string>
   /** Generic line icons for skills and interests that have no brand logo. */

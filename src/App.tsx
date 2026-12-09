@@ -1,6 +1,7 @@
 import { MotionConfig } from 'framer-motion'
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
+import { AfterHours } from './components/sections/AfterHours'
 import { Contact } from './components/sections/Contact'
 import { Experience } from './components/sections/Experience'
 import { Hero } from './components/sections/Hero'
@@ -34,6 +35,7 @@ export default function App() {
         <Experience />
         <Projects />
         <Skills />
+          <AfterHours />
         <Contact />
       </main>
       <Footer name={profile.name} location={profile.location} />

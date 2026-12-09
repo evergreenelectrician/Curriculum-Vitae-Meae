@@ -208,6 +208,58 @@ export const cvData: CVData = {
 
   interests: ['AI agents & developer tools', 'Computer vision & LLMs', 'Digital products & CX', 'FinTech', 'Entrepreneurship'],
 
+  afterHours: {
+    title: 'Off the clock, on stage.',
+    description: 'Evenings and weekends belong to music: playing, mixing and recording with the music community across the UAE.',
+    role: 'Session musician & audio engineer',
+    summary:
+      'A gigging session player and live sound engineer for churches, worship teams and bands across the UAE. On keys or guitar one night, behind the console the next.',
+    instruments: [
+      { name: 'Keys', icon: 'keys' },
+      { name: 'Piano', icon: 'piano' },
+      { name: 'Bass', icon: 'guitar' },
+      { name: 'Electric guitar', icon: 'guitar' },
+      { name: 'Acoustic guitar', icon: 'guitar' },
+    ],
+    genres: ['Rock', 'Hard rock', 'Progressive', 'Ballad', 'Bollywood', 'Classical', 'Worship'],
+    bands: [
+      { name: 'RAAG', note: 'Band member' },
+      { name: 'InsideOut (JY Band)', note: 'Band member' },
+    ],
+    gear: [
+      {
+        category: 'Guitar tone & modelling',
+        items: [
+          { name: 'Neural DSP', logo: 'logos/music/neuraldsp.svg' },
+          { name: 'Line 6', logo: 'logos/music/line6.svg' },
+          { name: 'Fractal Audio', logo: 'logos/music/fractal.png' },
+          { name: 'Blackstar', logo: 'logos/music/blackstar.svg' },
+          { name: 'Kemper', logo: 'logos/music/kemper.svg' },
+        ],
+      },
+      {
+        category: 'Live sound & recording',
+        items: [
+          { name: 'Midas', logo: 'logos/music/midas.png' },
+          { name: 'Allen & Heath', logo: 'logos/music/allenheath.svg' },
+          { name: 'Shure', logo: 'logos/music/shure.svg' },
+          { name: 'Sennheiser', logo: 'logos/music/sennheiser.svg' },
+          { name: 'PreSonus', logo: 'logos/music/presonus.svg' },
+          { name: 'Audient', logo: 'logos/music/audient.svg' },
+          { name: 'Focusrite', logo: 'logos/music/focusrite.svg' },
+        ],
+      },
+      {
+        category: 'DAWs',
+        items: [
+          { name: 'Studio One 6', logo: 'logos/music/presonus.svg' },
+          { name: 'Cubase Pro 11', logo: 'logos/music/cubase.svg' },
+        ],
+      },
+    ],
+    photos: [],
+  },
+
   brandLogos: {
     'SQL (MSSQL, stored procedures)': 'logos/sqlserver.svg',
     JSON: 'logos/json.svg',
