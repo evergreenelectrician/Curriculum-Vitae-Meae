@@ -3,10 +3,10 @@ import type { CVData } from '../types/cv'
 export const cvData: CVData = {
   profile: {
     name: 'Agasto Boney',
-    role: 'Customer-Facing Engineer',
-    headline: 'I turn real client problems into software that ships to production.',
+    role: 'Technical Product Owner',
+    headline: 'I turn customer needs into clear requirements, and requirements into products that ship.',
     summary:
-      'Four years deploying an enterprise B2B SaaS platform into live production for hotel chains, F&B groups and airport lounges across the UAE, MENA and beyond. I sit with client teams, learn how they actually work, then build the fix — hands-on with SQL, Python, REST APIs and AI coding tools every day.',
+      'Four years owning the feature and integrations lifecycle of an enterprise B2B SaaS hospitality platform used by hotel and F&B chains across the UAE, MENA and beyond. I translate customer and stakeholder needs into user stories with acceptance criteria, prioritise the backlog with data, and work hands-on with engineering in SQL and REST APIs.',
     location: 'Dubai, UAE',
     email: 'agastoboney2000@gmail.com',
     currentPosition: 'Product Consultant at Prologic First',
@@ -14,8 +14,8 @@ export const cvData: CVData = {
   },
 
   stats: [
-    { value: '4+', label: 'Years in production deployments' },
-    { value: '8+', label: 'Enterprise & government integrations' },
+    { value: '4+', label: 'Years owning product & integrations' },
+    { value: '8+', label: 'Partner & government integrations' },
     { value: '70%', label: 'Lift in client requirement achievement' },
     { value: '100%', label: 'Project delivery success rate' },
   ],
@@ -48,14 +48,17 @@ export const cvData: CVData = {
       period: '2022 — Present',
       location: 'Dubai, UAE',
       bullets: [
-        'Own the technical customer lifecycle for enterprise hotel and F&B chains — discovery, production deployment, activation and post-release support — as solution lead between clients and engineering.',
-        'Designed and built a flowchart-style visual menu manager that replaced 50+ configuration pages, shipped frontend-only on the existing backend so every client could adopt it.',
+        'Own the feature and integrations lifecycle of the POS platform for enterprise hotel and F&B chains, as product advisor and solution lead from discovery through delivery and post-release enhancement.',
+        'Gather needs directly from clients and maintain the prioritised integrations backlog, breaking features into user stories with acceptance criteria and refining them with developers and QA.',
+        'Capture technical debt, non-functional requirements (performance, reliability, security) and spikes in the backlog, balancing them against feature work within team capacity.',
+        'Shape roadmap priorities by combining client feedback, support trends, integration constraints and usage data.',
+        'Designed a flowchart-style visual menu manager that replaced 50+ configuration pages, shipped frontend-only on the existing backend so every client could adopt it — cutting menu-related support calls.',
+        'Led partner and government integrations with Emaar, Aldar, DCT Abu Dhabi, the Mauritius Revenue Authority, Italian e-invoicing, QLUB, Deliverect and UrbanPiper, defining requirements and managing dependencies across partners and internal teams.',
+        'Led Agile beta testing and rollout of a next-generation cloud POS across key enterprise accounts; present release demos and sign off delivered work against acceptance criteria before go-live.',
+        'Defined success metrics and analysed usage data with SQL and Power BI to close adoption gaps, raising client requirement achievement by 70%.',
         'Traced slow Power BI refreshes to full data reloads rather than indexing, then rewrote the queries for incremental refresh — cutting refresh time from over an hour to under 5 minutes.',
-        'Delivered REST API integrations with Emaar, Aldar, DCT Abu Dhabi, the Mauritius Revenue Authority and Italian fiscalization, often running 5–10 in parallel.',
-        'Ran live demos, pilots and beta rollouts of a next-generation cloud POS across key enterprise accounts.',
-        'Led high-pressure production incident response, coordinating engineering, operations and sales to restore service fast.',
-        'Analysed usage data with SQL and Power BI to close adoption gaps, raising client requirement achievement by 70%.',
-        'Wrote implementation playbooks and SOPs, mentored new hires and interns, and conducted technical interviews.',
+        'Led high-pressure incident resolution, coordinating engineering, operations and sales to protect reliability and minimise disruption.',
+        'Wrote implementation playbooks and onboarding material, mentored new hires and interns, and conducted technical interviews.',
       ],
       award: 'Out of the World Performance Recognition · 2022',
     },
@@ -76,10 +79,10 @@ export const cvData: CVData = {
   projects: [
     {
       title: 'Gruve',
-      eyebrow: 'Founder · Stage teleprompter · In beta',
+      eyebrow: 'Founder & product owner · In beta',
       description:
-        'A stage teleprompter for live musicians. Lyrics and chords scroll on every band member’s phone, beat-synced over local Wi-Fi with no internet needed on stage. Designed, built and shipped end to end.',
-      tags: ['Live teleprompter', 'Beat sync', 'Peer-to-peer Wi-Fi', 'Nashville numbers', 'Founder'],
+        'A stage teleprompter for live musicians. Lyrics and chords scroll on every band member’s phone, beat-synced over local Wi-Fi with no internet needed on stage. I own it end to end: Jira backlog, user stories with acceptance criteria, sprint planning and technical debt.',
+      tags: ['Product owner', 'Jira backlog', 'Sprint planning', 'Live teleprompter', 'Beat sync', 'Peer-to-peer Wi-Fi'],
       metric: { value: '0 → 1', label: 'Concept to shipped beta' },
       links: { live: 'https://gruve.live' },
       size: 'large',
@@ -92,8 +95,8 @@ export const cvData: CVData = {
       title: 'Visual Menu Manager',
       eyebrow: 'Touché by Prologic First',
       description:
-        'A flowchart-style canvas giving multi-location clients one-screen visibility and configuration warnings.',
-      tags: ['Frontend', 'UX', 'Enterprise SaaS'],
+        'A flowchart-style canvas giving multi-location clients one-screen visibility and configuration warnings. Shipped frontend-only so every client could adopt it, cutting menu-related support calls.',
+      tags: ['UX', 'Customer adoption', 'Enterprise SaaS'],
       metric: { value: '50+ → 1', label: 'Config pages to one screen' },
       size: 'medium',
       visual: 'flow',
@@ -114,7 +117,7 @@ export const cvData: CVData = {
       title: 'Enterprise & Government Integrations',
       eyebrow: 'Prologic First',
       description:
-        'Production integrations for sales reporting, tenant reporting and government e-invoicing across the UAE, Mauritius and Italy — built over REST APIs alongside partner teams.',
+        'Sales reporting, tenant reporting, payments, online ordering and government e-invoicing across the UAE, Mauritius and Italy. I defined the requirements and managed dependencies across partner and internal teams through to delivery over REST APIs.',
       tags: ['Emaar', 'Aldar', 'DCT Abu Dhabi', 'Mauritius Revenue Authority', 'Italian fiscalization', 'QLUB', 'Deliverect', 'UrbanPiper'],
       metric: { value: '5–10', label: 'Integrations shipped in parallel' },
       size: 'full',
@@ -174,28 +177,28 @@ export const cvData: CVData = {
 
   skills: [
     {
-      category: 'Engineering',
-      items: ['SQL (MSSQL, stored procedures)', 'Snowflake', 'Python', 'REST APIs', 'JSON', '.NET', 'Flutter', 'Git / GitHub'],
+      category: 'Product Ownership',
+      items: ['Requirements definition', 'Acceptance criteria', 'Backlog prioritisation', 'Feature lifecycle', 'Roadmap planning', 'Beta testing / UAT', 'Release rollout', 'Success metrics & KPIs', 'Voice of the customer'],
     },
     {
-      category: 'Customer Engineering',
-      items: ['Production deployments', 'Third-party integrations', 'Technical demos & pilots', 'Root-cause analysis', 'Incident resolution', 'User adoption', 'Requirements discovery'],
+      category: 'Agile Delivery',
+      items: ['Agile / Scrum', 'Jira', 'SDLC', 'Cross-functional teams', 'Risk & dependency management', 'Incident management'],
     },
     {
-      category: 'Cloud & Data',
-      items: ['AWS', 'Azure', 'GCP', 'Firebase', 'Power BI', 'Tableau'],
+      category: 'Stakeholder Management',
+      items: ['Enterprise client relationships', 'Requirements workshops', 'Technical & non-technical communication', 'Customer empathy'],
+    },
+    {
+      category: 'Technical',
+      items: ['SQL (MSSQL, stored procedures)', 'Snowflake', 'REST APIs', 'JSON', 'Python', '.NET', 'Flutter', 'AWS', 'Azure', 'GCP'],
+    },
+    {
+      category: 'Data & Design',
+      items: ['Power BI', 'Tableau', 'Figma', 'Adobe XD', 'Sketch'],
     },
     {
       category: 'AI Tools',
-      items: ['Claude', 'OpenClaw', 'Replit', 'Lovable', 'Azure ML'],
-    },
-    {
-      category: 'Delivery',
-      items: ['Agile / Scrum', 'Jira', 'SDLC', 'User stories & acceptance criteria'],
-    },
-    {
-      category: 'Design',
-      items: ['Figma', 'Adobe XD', 'Sketch'],
+      items: ['Claude', 'OpenClaw', 'Replit', 'Lovable', 'Firebase', 'Azure ML'],
     },
   ],
 
@@ -206,7 +209,7 @@ export const cvData: CVData = {
     { name: 'Arabic', level: 'Basic' },
   ],
 
-  interests: ['AI agents & developer tools', 'Computer vision & LLMs', 'Digital products & CX', 'FinTech', 'Entrepreneurship'],
+  interests: ['Digital products & CX', 'Agile & Scrum practice', 'FinTech', 'Machine learning (CV & LLMs)', 'Entrepreneurship'],
 
   afterHours: {
     title: 'Off the clock, on stage.',
@@ -275,7 +278,6 @@ export const cvData: CVData = {
     Python: 'logos/python.svg',
     '.NET': 'logos/dotnet.svg',
     Flutter: 'logos/flutter.svg',
-    'Git / GitHub': 'logos/git.svg',
     AWS: 'logos/aws.svg',
     Azure: 'logos/azure.svg',
     GCP: 'logos/googlecloud.svg',
@@ -295,20 +297,29 @@ export const cvData: CVData = {
 
   skillIcons: {
     'REST APIs': 'api',
-    'Production deployments': 'rocket',
-    'Third-party integrations': 'puzzle',
-    'Technical demos & pilots': 'presentation',
-    'Root-cause analysis': 'search',
-    'Incident resolution': 'lifebuoy',
-    'User adoption': 'users',
-    'Requirements discovery': 'compass',
+    'Requirements definition': 'file',
+    'Acceptance criteria': 'checklist',
+    'Backlog prioritisation': 'list',
+    'Feature lifecycle': 'cycle',
+    'Roadmap planning': 'map',
+    'Beta testing / UAT': 'flask',
+    'Release rollout': 'rocket',
+    'Success metrics & KPIs': 'trend',
+    'Voice of the customer': 'messages',
     'Agile / Scrum': 'repeat',
     SDLC: 'workflow',
-    'User stories & acceptance criteria': 'checklist',
-    'AI agents & developer tools': 'bot',
-    'Computer vision & LLMs': 'vision',
+    'Cross-functional teams': 'users',
+    'Risk & dependency management': 'network',
+    'Incident management': 'lifebuoy',
+    'Enterprise client relationships': 'briefcase',
+    'Requirements workshops': 'presentation',
+    'Technical & non-technical communication': 'chat',
+    'Customer empathy': 'heart',
     'Digital products & CX': 'smartphone',
+    'Agile & Scrum practice': 'repeat',
     FinTech: 'wallet',
+    'Machine learning (CV & LLMs)': 'vision',
     Entrepreneurship: 'lightbulb',
   },
+
 }

@@ -44,7 +44,7 @@ export function Skills() {
       <SectionHeading
         eyebrow="Skills & Stack"
         title="The toolkit."
-        description="What I reach for when a client problem needs solving in production."
+        description="How I take a customer need from idea to an adopted feature."
       />
 
       <div className="border-t border-line print:border-0">

@@ -14,7 +14,7 @@ export function Projects() {
       <SectionHeading
         eyebrow="Featured Projects"
         title="Work that moved the needle."
-        description="A few things I designed, built and took all the way to real users."
+        description="Products I owned from the first requirement to real users."
       />
 
       <motion.div

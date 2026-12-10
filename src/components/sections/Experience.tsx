@@ -17,7 +17,7 @@ export function Experience() {
       <SectionHeading
         eyebrow="Selected Experience"
         title="Where I’ve shipped."
-        description="Owning deployments end to end — from the first discovery call to production and beyond."
+        description="Owning the feature lifecycle end to end — from the first customer conversation to release and beyond."
       />
 
       <ol ref={timelineRef} className="relative">
