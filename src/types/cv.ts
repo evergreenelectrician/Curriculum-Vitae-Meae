@@ -139,6 +139,9 @@ export interface Instrument {
 export interface Band {
   name: string
   note: string
+  /** Shown instead of the name when set. */
+  logo?: string
+  logoDark?: string
 }
 
 export interface GearGroup {

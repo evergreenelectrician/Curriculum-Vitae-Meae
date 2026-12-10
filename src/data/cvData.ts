@@ -226,8 +226,13 @@ export const cvData: CVData = {
     ],
     genres: ['Rock', 'Hard rock', 'Progressive', 'Ballad', 'Bollywood', 'Classical', 'Worship'],
     bands: [
-      { name: 'RAAG', note: 'Band member' },
-      { name: 'InsideOut (JY Band)', note: 'Band member' },
+      { name: 'RAAG', note: 'Band member', logo: 'logos/bands/raag.webp', logoDark: 'logos/bands/raag-light.webp' },
+      {
+        name: 'InsideOut (JY Band)',
+        note: 'JY Band · Band member',
+        logo: 'logos/bands/insideout.png',
+        logoDark: 'logos/bands/insideout-light.png',
+      },
     ],
     gear: [
       {

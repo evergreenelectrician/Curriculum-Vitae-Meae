@@ -77,8 +77,15 @@ export function AfterHours() {
           <ul className="relative mt-8 space-y-6">
             {bands.map((band) => (
               <li key={band.name}>
-                <p className="text-2xl font-semibold tracking-[-0.02em]">{band.name}</p>
-                <p className="mt-1 text-sm text-muted">{band.note}</p>
+                {band.logo ? (
+                  <div className="w-44 max-w-full">
+                    <img src={asset(band.logo)} alt={band.name} className={cn('h-auto w-full', band.logoDark && 'dark:hidden')} />
+                    {band.logoDark && <img src={asset(band.logoDark)} alt="" className="hidden h-auto w-full dark:block" />}
+                  </div>
+                ) : (
+                  <p className="text-2xl font-semibold tracking-[-0.02em]">{band.name}</p>
+                )}
+                <p className="mt-2 text-sm text-muted">{band.note}</p>
               </li>
             ))}
           </ul>
